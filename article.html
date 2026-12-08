@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Introducing PoR — The Article</title>
+<title>Introducing PRI — The Article</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -36,8 +36,8 @@
   <section class="pagehero">
     <div class="wrap" style="max-width:72ch;">
       <p class="eyebrow">The Article</p>
-      <h1>Introducing PoR: A Metric for Progression and Regression</h1>
-      <p style="opacity:.75;">How much of a hitter's season is skill, and how much is luck? PoR tries to answer that with a single number.</p>
+      <h1>Introducing PRI: A Metric for Progression and Regression</h1>
+      <p style="opacity:.75;">How much of a hitter's season is skill, and how much is luck? PRI tries to answer that with a single number.</p>
     </div>
   </section>
 
@@ -51,7 +51,7 @@
       next spring. The reverse happens just as often: a hitter scorches the ball all
       year, runs into bad luck on balls in play, and gets written off.</p>
 
-      <p>PoR — <strong>Progression or Regression</strong> — is a metric built to catch
+      <p>PRI — <strong>Progression or Regression Index</strong> — is a metric built to catch
       both of those hitters before the league catches up. It doesn't measure how good
       a player is. It measures how much of what happened to them was earned, and how
       much was noise.</p>
@@ -63,20 +63,20 @@
       expected numbers, they've been getting help from balls finding grass. When real
       numbers run behind expected, they've been getting robbed.</p>
 
-      <p>PoR takes that gap for four different stats — batting average, slugging,
+      <p>PRI takes that gap for four different stats — batting average, slugging,
       weighted on-base average, and BABIP — scales each to a 0–100 range, and
       averages them. The result is a single score:</p>
 
       <div class="callout">
-        <strong>High PoR (60–100):</strong> this player got unlucky. Skill outpaced results.<br>
-        <strong>Low PoR (0–40):</strong> this player got lucky. Results outpaced skill.
+        <strong>High PRI (60–100):</strong> this player got unlucky. Skill outpaced results.<br>
+        <strong>Low PRI (0–40):</strong> this player got lucky. Results outpaced skill.
       </div>
 
       <p>The full formula and scaling method are on the <a href="methodology.html">methodology page</a> —
       this article focuses on whether it actually works.</p>
 
       <h2>Does it actually predict anything?</h2>
-      <p>Across five seasons (2021&ndash;2026) and 1,423 qualified player-seasons, PoR
+      <p>Across five seasons (2021&ndash;2026) and 1,423 qualified player-seasons, PRI
       score correlated with the following year's change in wRC+ at r = 0.47 — a real,
       moderate relationship, not a coin flip and not a certainty either.</p>
 
@@ -88,20 +88,20 @@
 
       <p>Filtered down to hitters who received at least 502 plate appearances the
       following season, and split by whether they were below- or above-average
-      (wRC+) the year PoR was measured:</p>
+      (wRC+) the year PRI was measured:</p>
 
       <ul>
-        <li><strong>High PoR, below-average hitters:</strong> improved 90.0% of the time (45 of 50)</li>
-        <li><strong>Low PoR, above-average hitters:</strong> declined 77.8% of the time (56 of 72)</li>
+        <li><strong>High PRI, below-average hitters:</strong> improved 90.0% of the time (45 of 50)</li>
+        <li><strong>Low PRI, above-average hitters:</strong> declined 77.8% of the time (56 of 72)</li>
       </ul>
 
       <p>Tighten the wRC+ split further — below 90 instead of below 100, above 110
-      instead of above 100 — and the high-PoR accuracy climbs to 94.3%. See the
+      instead of above 100 — and the high-PRI accuracy climbs to 94.3%. See the
       <a href="results.html">full results page</a> for every plate-appearance
       threshold, not just the headline number.</p>
 
       <h2>Why BABIP earns a spot in the formula</h2>
-      <p>The first version of PoR used three inputs — BA, SLG, wOBA — all measured
+      <p>The first version of PRI used three inputs — BA, SLG, wOBA — all measured
       against their Baseball Savant "expected" counterpart. BABIP doesn't have an
       expected version, but it doesn't need one: league-average BABIP sits at almost
       exactly .300 every year. A hitter running well above .300 has been lucky on
@@ -110,8 +110,8 @@
       points at every plate-appearance threshold tested, without meaningfully hurting
       progression accuracy.</p>
 
-      <h2>What PoR is not</h2>
-      <p>PoR is not a projection system, and it's not trying to be one. It doesn't
+      <h2>What PRI is not</h2>
+      <p>PRI is not a projection system, and it's not trying to be one. It doesn't
       output a projected batting line, and it doesn't know anything about age, health,
       swing changes, or role changes. It answers one narrower question: relative to
       how this player has actually performed, how much of that was batted-ball luck?
@@ -119,11 +119,11 @@
       projection or a scouting report, not a replacement for either.</p>
 
       <h2>Where this goes next</h2>
-      <p>The next step is testing PoR against established projection systems
+      <p>The next step is testing PRI against established projection systems
       (Steamer, ZiPS) on the same player pool, to see whether it adds information
-      those systems don't already have — particularly in the cases where PoR and a
+      those systems don't already have — particularly in the cases where PRI and a
       projection system disagree. That comparison, plus a running log of 2025
-      rookies flagged by PoR, will be added here as the work is finished.</p>
+      rookies flagged by PRI, will be added here as the work is finished.</p>
 
       <p style="margin-top:40px;"><a href="methodology.html" class="btn">Read the full methodology &rarr;</a></p>
 

@@ -1,6 +1,6 @@
-# PoR — Progression or Regression
+# PRI — Progression or Regression Index
 
-A static site introducing the PoR hitting metric: home, article, methodology, results, and about pages. Plain HTML/CSS/JS — no build step required.
+A static site introducing the PRI hitting metric: home, article, methodology, results, and about pages. Plain HTML/CSS/JS — no build step required.
 
 ## File structure
 ```
@@ -22,18 +22,18 @@ por-site/
 4. To keep it long-term / add a custom domain, create a free Netlify account and claim the site
 
 ## Deploy — Option B: GitHub + Netlify (recommended if you'll keep editing)
-1. Create a new repo on GitHub (e.g. `por-metric`)
+1. Create a new repo on GitHub (e.g. `pri-metric`)
 2. From inside the `por-site` folder:
    ```
    git init
    git add .
-   git commit -m "Initial PoR site"
+   git commit -m "Initial PRI site"
    git branch -M main
-   git remote add origin https://github.com/YOUR-USERNAME/por-metric.git
+   git remote add origin https://github.com/YOUR-USERNAME/pri-metric.git
    git push -u origin main
    ```
 3. Go to https://app.netlify.com → **Add new site** → **Import an existing project**
-4. Connect your GitHub account, select the `por-metric` repo
+4. Connect your GitHub account, select the `pri-metric` repo
 5. Build settings: leave **Build command** blank, set **Publish directory** to `.`
 6. Click **Deploy site**
 
