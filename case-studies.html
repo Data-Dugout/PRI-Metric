@@ -42,8 +42,7 @@
 
   <section>
     <div class="wrap" style="max-width:72ch;">
-      <p>The Testing Results page shows how often PRI gets it right across 1,776 player-seasons. This page shows what that looks like for individual hitters. Each case study starts with the player's 2025 season: how his actual stats compared to his expected stats, and the PRI score those gaps produced. Then it shows what happened to his wRC+ in 2026. Every score here was calculated from 2025 data only.</p>
-      <p>The first three players below had a PRI above 60, which points to a likely rise in wRC+ the next season. The last one had a PRI of 40 or below, which points to a likely fall.</p>
+      <p>This page shows some individual player examples of PRI working from the most recent MLB season. From breakout power hitters Jac Caglianone and Luis Garc&iacute;a Jr., to AL MVP Yordan Alvarez &ndash; PRI predicted all of these players to have a better 2026 season. Then, on the other side, Trea Turner and Zach McKinstry took huge dips in offensive production in 2026, and PRI called it before the season started.</p>
       <hr class="divider" style="margin:40px 0;">
 
       <article class="case" style="margin-bottom:56px;">
@@ -121,6 +120,44 @@
           <div class="card"><div class="num">700</div><div class="cap">2026 plate appearances</div></div>
         </div>
         <div class="callout"><strong>What happened:</strong> In 2026 Turner hit .242 with a .378 SLG and a .298 wOBA, and his wRC+ fell 40 points to 83. He meets all three conditions of the strictest regression filter: a PRI of 40 or below, a prior wRC+ above 110, and 500+ PA the next year. Hitters in that group declined 82.6% of the time.</div>
+      </article>
+
+      <article class="case" style="margin-bottom:56px;">
+        <p class="eyebrow">PRI 32.1 &middot; Regression</p>
+        <h2 style="margin-top:6px;">Zach McKinstry</h2>
+        <p>McKinstry posted a 113 wRC+ in 2025, but the power didn't line up with the quality of his contact. His .438 SLG was 80 points above his .358 xSLG, one of the biggest gaps in the 2025 pool, and his wOBA beat his xwOBA by 28 points. That gave him a 32.1 PRI.</p>
+        <div class="table-wrap">
+        <table>
+          <caption>2025 actual vs. expected</caption>
+          <thead><tr><th>Stat</th><th>Actual</th><th>Expected</th><th>Gap</th></tr></thead>
+          <tbody><tr><td>AVG / xBA</td><td>.259</td><td>.247</td><td>+.012</td></tr><tr><td>SLG / xSLG</td><td>.438</td><td>.358</td><td>+.080</td></tr><tr><td>wOBA / xwOBA</td><td>.333</td><td>.305</td><td>+.028</td></tr><tr><td>BABIP</td><td>.314</td><td>&mdash;</td><td>&mdash;</td></tr></tbody>
+        </table>
+        </div>
+        <div class="grid-3">
+          <div class="card"><div class="num">32.1</div><div class="cap">2025 PRI</div></div>
+          <div class="card"><div class="num">113 &rarr; 65</div><div class="cap">wRC+, 2025 to 2026</div></div>
+          <div class="card"><div class="num">423</div><div class="cap">2026 plate appearances</div></div>
+        </div>
+        <div class="callout"><strong>What happened:</strong> In 2026 McKinstry hit .199 with a .294 SLG and a .265 wOBA, and his wRC+ fell 48 points to 65. He meets the Test 2 regression split on the Testing Results page: a PRI of 40 or below and a prior wRC+ above 110. Hitters in that group declined 90.1% of the time.</div>
+      </article>
+
+      <article class="case" style="margin-bottom:56px;">
+        <p class="eyebrow">PRI 32.4 &middot; Regression</p>
+        <h2 style="margin-top:6px;">TJ Friedl</h2>
+        <p>Friedl posted a 112 wRC+ in 2025, but every one of his actual stats was running ahead of its expected value. He beat his xBA by 30 points and his xSLG by 57, and his wOBA was 30 points above his xwOBA. That added up to a 32.4 PRI.</p>
+        <div class="table-wrap">
+        <table>
+          <caption>2025 actual vs. expected</caption>
+          <thead><tr><th>Stat</th><th>Actual</th><th>Expected</th><th>Gap</th></tr></thead>
+          <tbody><tr><td>AVG / xBA</td><td>.261</td><td>.231</td><td>+.030</td></tr><tr><td>SLG / xSLG</td><td>.378</td><td>.321</td><td>+.057</td></tr><tr><td>wOBA / xwOBA</td><td>.333</td><td>.303</td><td>+.030</td></tr><tr><td>BABIP</td><td>.301</td><td>&mdash;</td><td>&mdash;</td></tr></tbody>
+        </table>
+        </div>
+        <div class="grid-3">
+          <div class="card"><div class="num">32.4</div><div class="cap">2025 PRI</div></div>
+          <div class="card"><div class="num">112 &rarr; 43</div><div class="cap">wRC+, 2025 to 2026</div></div>
+          <div class="card"><div class="num">272</div><div class="cap">2026 plate appearances</div></div>
+        </div>
+        <div class="callout"><strong>What happened:</strong> In 2026 Friedl hit .172 with a .255 SLG and a .236 wOBA, and his wRC+ fell 69 points to 43. He meets the Test 2 regression split on the Testing Results page: a PRI of 40 or below and a prior wRC+ above 110. Hitters in that group declined 90.1% of the time.</div>
       </article>
       <p style="text-align:center; margin-top:16px;">
         <a href="results.html" class="btn">See the full testing results &rarr;</a>
