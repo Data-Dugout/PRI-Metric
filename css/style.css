@@ -203,3 +203,12 @@ tr:nth-child(even) td{background:rgba(20,38,29,0.03);}
 .barchart .lbl{margin-top:8px; font-size:.78rem; font-family:'IBM Plex Mono', monospace; opacity:.75;}
 
 .pagehero{padding:56px 0 24px; border-bottom:1px solid var(--line);}
+
+/* ---------- Case studies: career-high highlight ---------- */
+td.careerhigh{background:rgba(228,169,58,0.28); font-weight:600;}
+td.careerhigh .ch-tag{
+  display:inline-block; margin-left:8px; padding:1px 6px; border-radius:var(--radius);
+  background:var(--amber-400); color:var(--ink-900);
+  font-family:'Public Sans',sans-serif; font-size:.68rem; font-weight:700;
+  text-transform:uppercase; letter-spacing:.05em; vertical-align:middle;
+}
