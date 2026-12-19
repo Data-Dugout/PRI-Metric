@@ -35,28 +35,77 @@
 <main>
   <section class="pagehero">
     <div class="wrap" style="max-width:72ch;">
-      <p class="eyebrow">Case Studies</p>
-      <h1>PRI in the wild</h1>
-      <p style="opacity:.75;">Real players, real seasons &mdash; where the score called it
-      right, and what it looked like when it didn't.</p>
+      <h1>Case Studies</h1>
+      <p style="opacity:.75;">Real examples showing PRI working in predicting offensive outcomes</p>
     </div>
   </section>
 
   <section>
     <div class="wrap" style="max-width:72ch;">
+      <p>The Testing Results page shows how often PRI gets it right across 1,776 player-seasons. This page shows what that looks like for individual hitters. Each case study starts with the player's 2025 season: how his actual stats compared to his expected stats, and the PRI score those gaps produced. Then it shows what happened to his wRC+ in 2026. Every score here was calculated from 2025 data only.</p>
+      <p>All three players below had a PRI above 60, which points to a likely rise in wRC+ the next season.</p>
+      <hr class="divider" style="margin:40px 0;">
 
-      <div class="comingsoon">
-        <p class="eyebrow">Coming soon</p>
-        <h2 style="margin-top:8px;">Case studies are in progress</h2>
-        <p style="max-width:52ch; margin:12px auto 0; opacity:.8;">
-          We're working through real, named examples from the 2021&ndash;2026 seasons
-          where PRI correctly flagged a progression or a regression before it
-          happened &mdash; and a few instructive misses along the way. Check back soon,
-          or see the full validated accuracy numbers in the meantime.
-        </p>
-        <p style="margin-top:24px;"><a href="results.html" class="btn">See the accuracy results &rarr;</a></p>
-      </div>
+      <article class="case" style="margin-bottom:56px;">
+        <p class="eyebrow">PRI 99.9 &middot; Progression</p>
+        <h2 style="margin-top:6px;">Jac Caglianone</h2>
+        <p>Caglianone's rookie season in 2025 was rough on the surface. He hit .157 with a 46 wRC+, one of the weakest lines in baseball. The expected stats told a different story. He was underperforming his xBA, xSLG and xwOBA by wide margins, and his .172 BABIP was far below where it should settle. That combination gave him a 99.9 PRI, the highest of any hitter in the 2025 pool.</p>
+        <div class="table-wrap">
+        <table>
+          <caption>2025 actual vs. expected</caption>
+          <thead><tr><th>Stat</th><th>Actual</th><th>Expected</th><th>Gap</th></tr></thead>
+          <tbody><tr><td>AVG / xBA</td><td>.157</td><td>.237</td><td>&minus;.080</td></tr><tr><td>SLG / xSLG</td><td>.295</td><td>.431</td><td>&minus;.135</td></tr><tr><td>wOBA / xwOBA</td><td>.239</td><td>.321</td><td>&minus;.082</td></tr><tr><td>BABIP</td><td>.172</td><td>&mdash;</td><td>&mdash;</td></tr></tbody>
+        </table>
+        </div>
+        <div class="grid-3">
+          <div class="card"><div class="num">99.9</div><div class="cap">2025 PRI</div></div>
+          <div class="card"><div class="num">46 &rarr; 129</div><div class="cap">wRC+, 2025 to 2026</div></div>
+          <div class="card"><div class="num">553</div><div class="cap">2026 plate appearances</div></div>
+        </div>
+        <div class="callout"><strong>What happened:</strong> In 2026 Caglianone hit .289 with a .494 SLG and a .360 wOBA, and his wRC+ jumped 83 points to 129. He also passes the strictest filter on the Testing Results page: a PRI over 60, a prior wRC+ under 90, and 500+ PA the next year. Hitters in that group improved 93.5% of the time.</div>
+      </article>
 
+      <article class="case" style="margin-bottom:56px;">
+        <p class="eyebrow">PRI 67.6 &middot; Progression</p>
+        <h2 style="margin-top:6px;">Luis Garc&iacute;a Jr.</h2>
+        <p>Garc&iacute;a Jr. finished 2025 with an 89 wRC+, just under league average. Nothing about his season jumped off the page, but every one of his actual stats trailed its expected value. None of the gaps were huge on their own. Together they added up to a 67.6 PRI, a clear lean toward progression.</p>
+        <div class="table-wrap">
+        <table>
+          <caption>2025 actual vs. expected</caption>
+          <thead><tr><th>Stat</th><th>Actual</th><th>Expected</th><th>Gap</th></tr></thead>
+          <tbody><tr><td>AVG / xBA</td><td>.252</td><td>.281</td><td>&minus;.029</td></tr><tr><td>SLG / xSLG</td><td>.412</td><td>.470</td><td>&minus;.058</td></tr><tr><td>wOBA / xwOBA</td><td>.300</td><td>.339</td><td>&minus;.039</td></tr><tr><td>BABIP</td><td>.270</td><td>&mdash;</td><td>&mdash;</td></tr></tbody>
+        </table>
+        </div>
+        <div class="grid-3">
+          <div class="card"><div class="num">67.6</div><div class="cap">2025 PRI</div></div>
+          <div class="card"><div class="num">89 &rarr; 124</div><div class="cap">wRC+, 2025 to 2026</div></div>
+          <div class="card"><div class="num">543</div><div class="cap">2026 plate appearances</div></div>
+        </div>
+        <div class="callout"><strong>What happened:</strong> In 2026 Garc&iacute;a Jr. hit .277 with a .521 SLG and a .355 wOBA, and his wRC+ rose 35 points to 124. Like Caglianone, he meets all three conditions of the strictest filter: PRI over 60, prior wRC+ under 90, and 500+ PA the next year. He shows PRI doesn't need an extreme score to get it right.</div>
+      </article>
+
+      <article class="case" style="margin-bottom:56px;">
+        <p class="eyebrow">PRI 70.7 &middot; Progression</p>
+        <h2 style="margin-top:6px;">Yordan Alvarez</h2>
+        <p>Alvarez is the example of PRI working on a hitter who was already good. He posted a 118 wRC+ in an injury-shortened 2025, which would be a strong year for most players but was a step down for him. His biggest gap was in power: a .430 SLG against a .549 xSLG. His wOBA also trailed his xwOBA by 55 points. That earned him a 70.7 PRI.</p>
+        <div class="table-wrap">
+        <table>
+          <caption>2025 actual vs. expected</caption>
+          <thead><tr><th>Stat</th><th>Actual</th><th>Expected</th><th>Gap</th></tr></thead>
+          <tbody><tr><td>AVG / xBA</td><td>.273</td><td>.284</td><td>&minus;.011</td></tr><tr><td>SLG / xSLG</td><td>.430</td><td>.549</td><td>&minus;.118</td></tr><tr><td>wOBA / xwOBA</td><td>.338</td><td>.393</td><td>&minus;.055</td></tr><tr><td>BABIP</td><td>.295</td><td>&mdash;</td><td>&mdash;</td></tr></tbody>
+        </table>
+        </div>
+        <div class="grid-3">
+          <div class="card"><div class="num">70.7</div><div class="cap">2025 PRI</div></div>
+          <div class="card"><div class="num">118 &rarr; 181</div><div class="cap">wRC+, 2025 to 2026</div></div>
+          <div class="card"><div class="num">692</div><div class="cap">2026 plate appearances</div></div>
+        </div>
+        <div class="callout"><strong>What happened:</strong> In 2026 Alvarez hit .316 with a .601 SLG and a .429 wOBA, and his wRC+ climbed 63 points to 181. His prior wRC+ was above 90, so he falls outside the strictest filter. He's a reminder that a high PRI can flag a rebound for stars too, not only for hitters coming off bad years.</div>
+      </article>
+      <p style="text-align:center; margin-top:16px;">
+        <a href="results.html" class="btn">See the full testing results &rarr;</a>
+        <a href="leaderboard.html" class="btn ghost" style="margin-left:8px;">Browse the leaderboard</a>
+      </p>
     </div>
   </section>
 </main>
