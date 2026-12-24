@@ -31,6 +31,9 @@
   .filterbar .export:hover{background:var(--turf-900);}
   .filterbar .export svg{width:14px; height:14px;}
 
+  .searchrow{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:20px;}
+  .searchrow .searchbar{margin-bottom:0; flex:1 1 340px;}
+  .age-note{font-family:'IBM Plex Mono',monospace; font-size:.82rem; opacity:.7; margin:0;}
   .searchbar{position:relative; margin-bottom:20px; max-width:340px;}
   .searchbar input{
     width:100%; padding:11px 14px 11px 40px; font-size:.95rem;
@@ -165,9 +168,12 @@
         </button>
       </div>
 
+      <div class="searchrow">
       <div class="searchbar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input type="text" id="f-search" placeholder="Search player name&hellip;" autocomplete="off">
+      </div>
+      <p class="age-note">* Players age on Opening Day of season selected</p>
       </div>
 
       <p class="rowcount" id="rowcount">Loading player data&hellip;</p>
@@ -221,7 +227,6 @@
           </tbody>
         </table>
       </div>
-      <p id="age-note" class="rowcount" style="margin-top:10px;">* Players age on Opening Day of season selected</p>
 
     </div>
   </section>
