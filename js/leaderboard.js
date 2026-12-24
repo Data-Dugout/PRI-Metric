@@ -1,9 +1,9 @@
 (function () {
-  var DATA_URL = 'data/players.csv?v=20261224c';
+  var DATA_URL = 'data/players.csv?v=20261224e';
   var REQUIRED = ['Name','Year','PA','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
-  var NUMERIC_COLS = ['PA','Age','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
+  var NUMERIC_COLS = ['PA','Age','wRC+','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
   var DECIMAL_COLS = ['BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
-  var TABLE_COLS = ['Name','Team','Position','PA','Age','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
+  var TABLE_COLS = ['Name','Team','Position','PA','Age','wRC+','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
 
   var YEARS = ['2026','2025','2024','2023','2022','2021'];
   var TEAMS = [
@@ -128,6 +128,7 @@
   function formatCell(key, value) {
     if (value === undefined || value === null || value === '' || (typeof value === 'number' && isNaN(value))) return '&mdash;';
     if (key === 'PRI') return Number(value).toFixed(1);
+    if (key === 'wRC+') return String(Math.round(Number(value)));
     if (DECIMAL_COLS.indexOf(key) !== -1) {
       var s = Number(value).toFixed(3);
       return (value >= 0 && key.indexOf('Diff') !== -1 ? '+' : '') + s;
@@ -150,7 +151,7 @@
   }
 
   function exportToCSV() {
-    var cols = ['Name','Year'].concat(hasTeam ? ['Team'] : []).concat(hasPos ? ['Position'] : []).concat(['PA','Age','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP']);
+    var cols = ['Name','Year'].concat(hasTeam ? ['Team'] : []).concat(hasPos ? ['Position'] : []).concat(['PA','Age','wRC+','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP']);
     var labels = { BA_Diff: 'BA Diff', SLG_Diff: 'SLG Diff', OBA_Diff: 'OBA Diff' };
     var headerLabels = cols.map(function (c) { return labels[c] || c; });
 
@@ -230,7 +231,7 @@
   function renderRows(rows, showYear) {
     var tbody = document.getElementById('leaderboard-body');
     if (rows.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="' + (16 - (hasTeam ? 0 : 1) - (hasPos ? 0 : 1)) + '" style="text-align:center; opacity:.6; padding:24px;">No players match these filters.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="' + (17 - (hasTeam ? 0 : 1) - (hasPos ? 0 : 1)) + '" style="text-align:center; opacity:.6; padding:24px;">No players match these filters.</td></tr>';
       return;
     }
     var html = rows.map(function (r) {
@@ -277,7 +278,7 @@
     var cols = table.querySelectorAll('colgroup col');
     hide.slice().reverse().forEach(function (n) { if (cols[n - 1]) cols[n - 1].parentNode.removeChild(cols[n - 1]); });
     var blank = table.querySelector('.grouprow th.blank');
-    if (blank) blank.setAttribute('colspan', String((parseInt(blank.getAttribute('colspan'), 10) || 6) - hide.length));
+    if (blank) blank.setAttribute('colspan', String((parseInt(blank.getAttribute('colspan'), 10) || 7) - hide.length));
   }
 
 
