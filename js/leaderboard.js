@@ -1,5 +1,5 @@
 (function () {
-  var DATA_URL = 'data/players.csv?v=20261224f';
+  var DATA_URL = 'data/players.csv?v=20261224g';
   var REQUIRED = ['Name','Year','PA','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
   var NUMERIC_COLS = ['PA','Age','wRC+','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
   var DECIMAL_COLS = ['BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
