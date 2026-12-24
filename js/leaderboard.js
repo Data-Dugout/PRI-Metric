@@ -477,6 +477,11 @@
       document.getElementById('f-search').value = '';
       priOnly.checked = false;
       if (rookieBox) rookieBox.checked = false;
+      if (isCustom()) {
+        activeCols = DEFAULT_COLS.slice();
+        saveCols();
+        applyColumnLayout();
+      }
       syncPriOnly();
       applyFiltersAndSort();
     });
