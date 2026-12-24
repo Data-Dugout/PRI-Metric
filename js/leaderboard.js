@@ -281,7 +281,7 @@
   }
 
 
-  // If a browser serves an older cached leaderboard.html without the Age header, add it here
+  // If a browser serves an older cached page without the Age header, add it here
   // so the header row always lines up with the data columns.
   function ensureAgeHeader() {
     var table = document.getElementById('leaderboard');
