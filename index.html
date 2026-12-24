@@ -82,6 +82,8 @@
   .toggle input:checked + .track{background:var(--turf-700);}
   .toggle input:checked + .track::after{transform:translateX(17px); background:var(--amber-400);}
   .toggle .tlabel{font-size:.88rem; font-weight:500;}
+  .checkfield{display:flex; align-items:center; gap:8px; cursor:pointer; height:38px; font-size:.88rem; font-weight:500;}
+  .checkfield input{width:17px; height:17px; accent-color:var(--turf-700); cursor:pointer; margin:0;}
 
   /* tighter table so it fits on one screen (desktop) */
   #leaderboard{font-size:.82rem; table-layout:fixed; width:auto;}
@@ -287,6 +289,13 @@
             <span class="tlabel">PRI only</span>
           </label>
         </div>
+        <div class="toggle-field">
+          <label>&nbsp;</label>
+          <label class="checkfield">
+            <input type="checkbox" id="f-rookies">
+            <span>Rookies only</span>
+          </label>
+        </div>
         <button class="reset" id="reset-filters">Reset filters</button>
         <button class="export" id="export-csv">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -373,6 +382,6 @@
 </footer>
 
 <script src="js/main.js"></script>
-<script src="js/leaderboard.js?v=20261224e"></script>
+<script src="js/leaderboard.js?v=20261224f"></script>
 </body>
 </html>

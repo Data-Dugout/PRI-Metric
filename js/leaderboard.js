@@ -1,5 +1,5 @@
 (function () {
-  var DATA_URL = 'data/players.csv?v=20261224e';
+  var DATA_URL = 'data/players.csv?v=20261224f';
   var REQUIRED = ['Name','Year','PA','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
   var NUMERIC_COLS = ['PA','Age','wRC+','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
   var DECIMAL_COLS = ['BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
@@ -190,6 +190,8 @@
     var pos = document.getElementById('f-pos').value;
     var minPA = parseInt(document.getElementById('f-pa').value, 10) || 0;
     var search = document.getElementById('f-search').value.trim().toLowerCase();
+    var rookieBox = document.getElementById('f-rookies');
+    var rookiesOnly = rookieBox ? rookieBox.checked : false;
 
     var teamFilterOn = team && hasTeam;
     var posFilterOn = pos && hasPos;
@@ -206,6 +208,7 @@
         if (!plist.some(function (p) { return want.indexOf(p) !== -1; })) return false;
       }
       if ((r.PA || 0) < minPA) return false;
+      if (rookiesOnly && String(r.Rookie).toUpperCase() !== 'Y') return false;
       if (search && (!r.Name || r.Name.toLowerCase().indexOf(search) === -1)) return false;
       return true;
     });
@@ -326,6 +329,8 @@
     document.getElementById('f-pos').addEventListener('change', applyFiltersAndSort);
     document.getElementById('f-pa').addEventListener('change', applyFiltersAndSort);
     document.getElementById('f-search').addEventListener('input', applyFiltersAndSort);
+    var rookieBox = document.getElementById('f-rookies');
+    if (rookieBox) rookieBox.addEventListener('change', applyFiltersAndSort);
 
     var priOnly = document.getElementById('f-poronly');
     priOnly.addEventListener('change', function () {
@@ -344,6 +349,7 @@
       document.getElementById('f-pa').value = '0';
       document.getElementById('f-search').value = '';
       priOnly.checked = false;
+      if (rookieBox) rookieBox.checked = false;
       document.getElementById('leaderboard').classList.remove('por-only');
       applyFiltersAndSort();
     });
