@@ -108,6 +108,36 @@
   #leaderboard.por-only th:nth-child(n+8),
   #leaderboard.por-only td:nth-child(n+8){display:none;}
 
+  /* Customize Columns: custom order drops the group row and section lines */
+  #leaderboard.custom{table-layout:auto;}
+  #leaderboard.custom th, #leaderboard.custom td{border-left:none;}
+  #leaderboard.custom-pri .statcol{display:none;}
+
+  .colpicker-overlay{position:fixed; inset:0; background:rgba(20,38,29,.55); z-index:100; display:flex; align-items:center; justify-content:center; padding:20px;}
+  .colpicker{background:var(--cream-050); border:1px solid var(--line); border-radius:6px; box-shadow:0 12px 40px rgba(0,0,0,.25); width:min(640px,100%); max-height:90vh; overflow:auto; padding:22px 24px;}
+  .colpicker h3{margin:0 0 6px; font-family:'Zilla Slab',serif; color:var(--turf-900); font-size:1.35rem;}
+  .colpicker .cp-help{margin:0 0 16px; font-size:.88rem; opacity:.75;}
+  .cp-lists{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  @media (max-width:560px){.cp-lists{grid-template-columns:1fr;}}
+  .cp-title{font-family:'IBM Plex Mono',monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--turf-900); margin-bottom:6px;}
+  .cp-list{list-style:none; margin:0; padding:4px; border:1px solid var(--line); border-radius:4px; background:#fff; min-height:220px; max-height:340px; overflow:auto;}
+  .cp-list li{display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:3px; font-size:.9rem;}
+  .cp-list li label{display:flex; align-items:center; gap:8px; cursor:pointer;}
+  .cp-list input{accent-color:var(--turf-700); width:15px; height:15px; margin:0;}
+  .cp-item{cursor:pointer;}
+  .cp-item:hover{background:var(--cream-100);}
+  .cp-item.sel{background:rgba(228,169,58,.3);}
+  .cp-item .cp-name{flex:1;}
+  .cp-fixed{opacity:.6;}
+  .cp-note{font-size:.78rem; opacity:.8;}
+  .cp-empty{opacity:.55; font-style:italic;}
+  .cp-move{display:flex; gap:8px; margin-top:8px;}
+  .cp-move button, .cp-btn{background:none; border:1.5px solid var(--turf-900); color:var(--turf-900); border-radius:3px; padding:7px 14px; font-weight:600; font-size:.85rem; cursor:pointer;}
+  .cp-move button:disabled{opacity:.35; cursor:default;}
+  .cp-btn.primary{background:var(--turf-700); border-color:var(--turf-700); color:var(--cream-050);}
+  .cp-link{background:none; border:none; color:var(--clay-500); font-weight:600; font-size:.85rem; cursor:pointer; padding:0;}
+  .cp-actions{display:flex; align-items:center; gap:10px; margin-top:18px;}
+
   /* homepage intro strip above the table */
   .intro{padding:28px 0 12px;}
   .intro-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:start;}
@@ -299,6 +329,7 @@
             <span class="tlabel">Rookies only</span>
           </label>
         </div>
+        <button class="reset" id="customize-cols" type="button">Customize Columns</button>
         <button class="reset" id="reset-filters">Reset filters</button>
         <button class="export" id="export-csv">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -385,6 +416,6 @@
 </footer>
 
 <script src="js/main.js"></script>
-<script src="js/leaderboard.js?v=20261224g"></script>
+<script src="js/leaderboard.js?v=20261224h"></script>
 </body>
 </html>

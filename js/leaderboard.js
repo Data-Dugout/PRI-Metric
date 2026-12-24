@@ -26,6 +26,33 @@
   var hasTeam = false;
   var hasPos = false;
 
+  // ---------- Customize Columns ----------
+  var DEFAULT_COLS = TABLE_COLS.slice();
+  var COL_LABELS = { Name:'Name', Team:'Team', Position:'Pos', PA:'PA', Age:'Age*', 'wRC+':'wRC+', PRI:'PRI',
+    BA:'BA', xBA:'xBA', BA_Diff:'BA Diff', SLG:'SLG', xSLG:'xSLG', SLG_Diff:'SLG Diff',
+    wOBA:'wOBA', xwOBA:'xwOBA', OBA_Diff:'OBA Diff', BABIP:'BABIP' };
+  var STORE_KEY = 'pri-columns-v1';
+  var activeCols = loadCols();
+  var originalHead = null, originalColgroup = null;
+
+  function loadCols() {
+    try {
+      var saved = JSON.parse(window.localStorage.getItem(STORE_KEY) || 'null');
+      if (Array.isArray(saved)) {
+        var clean = saved.filter(function (c, i) { return DEFAULT_COLS.indexOf(c) !== -1 && c !== 'Name' && saved.indexOf(c) === i; });
+        if (clean.length) return ['Name'].concat(clean);
+      }
+    } catch (e) {}
+    return DEFAULT_COLS.slice();
+  }
+  function saveCols() {
+    try {
+      if (isCustom()) window.localStorage.setItem(STORE_KEY, JSON.stringify(activeCols.slice(1)));
+      else window.localStorage.removeItem(STORE_KEY);
+    } catch (e) {}
+  }
+  function isCustom() { return activeCols.join('|') !== DEFAULT_COLS.join('|'); }
+
   // Splits one CSV line, honouring "quoted, fields".
   function splitLine(line) {
     var out = [], cur = '', inQ = false;
@@ -151,8 +178,12 @@
   }
 
   function exportToCSV() {
-    var cols = ['Name','Year'].concat(hasTeam ? ['Team'] : []).concat(hasPos ? ['Position'] : []).concat(['PA','Age','wRC+','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP']);
-    var labels = { BA_Diff: 'BA Diff', SLG_Diff: 'SLG Diff', OBA_Diff: 'OBA Diff' };
+    var cols = ['Name','Year'].concat(activeCols.slice(1).filter(function (c) {
+      if (c === 'Team' && !hasTeam) return false;
+      if (c === 'Position' && !hasPos) return false;
+      return true;
+    }));
+    var labels = { BA_Diff: 'BA Diff', SLG_Diff: 'SLG Diff', OBA_Diff: 'OBA Diff', Position: 'Position' };
     var headerLabels = cols.map(function (c) { return labels[c] || c; });
 
     function csvEscape(val) {
@@ -234,17 +265,17 @@
   function renderRows(rows, showYear) {
     var tbody = document.getElementById('leaderboard-body');
     if (rows.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="' + (17 - (hasTeam ? 0 : 1) - (hasPos ? 0 : 1)) + '" style="text-align:center; opacity:.6; padding:24px;">No players match these filters.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="' + activeCols.length + '" style="text-align:center; opacity:.6; padding:24px;">No players match these filters.</td></tr>';
       return;
     }
     var html = rows.map(function (r) {
-      var cells = TABLE_COLS.map(function (c) {
+      var cells = activeCols.map(function (c) {
         if (c === 'Name') {
           var yr = showYear ? ' <span style="opacity:.55; font-size:.78em;">' + esc(r.Year) + '</span>' : '';
           return '<td class="name">' + formatCell(c, r[c]) + yr + '</td>';
         }
         if (c === 'PRI') return '<td style="' + priStyle(r.PRI) + '">' + formatCell(c, r[c]) + '</td>';
-        return '<td>' + formatCell(c, r[c]) + '</td>';
+        return '<td' + (DECIMAL_COLS.indexOf(c) !== -1 ? ' class="statcol"' : '') + '>' + formatCell(c, r[c]) + '</td>';
       }).join('');
       return '<tr>' + cells + '</tr>';
     }).join('');
@@ -308,6 +339,104 @@
     if (blank) blank.setAttribute('colspan', String((parseInt(blank.getAttribute('colspan'), 10) || 4) + 1));
   }
 
+  function syncPriOnly() {
+    var on = document.getElementById('f-poronly').checked;
+    var table = document.getElementById('leaderboard');
+    table.classList.toggle('por-only', on && !isCustom());
+    table.classList.toggle('custom-pri', on && isCustom());
+  }
+
+  // Default order: the page's original header (group row, section lines). Custom order: one plain header row.
+  function applyColumnLayout() {
+    var table = document.getElementById('leaderboard');
+    var thead = table.querySelector('thead');
+    var cg = table.querySelector('colgroup');
+    if (isCustom()) {
+      table.classList.add('custom');
+      thead.innerHTML = '<tr>' + activeCols.map(function (c) {
+        return '<th data-key="' + c + '" data-type="' + (NUMERIC_COLS.indexOf(c) !== -1 ? 'number' : 'string') + '"' +
+          (DECIMAL_COLS.indexOf(c) !== -1 ? ' class="statcol"' : '') + '>' + esc(COL_LABELS[c] || c) + ' <span class="arrow">&#8597;</span></th>';
+      }).join('') + '</tr>';
+      if (cg) cg.parentNode.removeChild(cg);
+    } else {
+      table.classList.remove('custom');
+      thead.innerHTML = originalHead;
+      if (!cg && originalColgroup !== null) {
+        cg = document.createElement('colgroup');
+        cg.innerHTML = originalColgroup;
+        table.insertBefore(cg, table.firstChild);
+      }
+    }
+    syncPriOnly();
+    updateSortHeaders();
+  }
+
+  function openColumnPicker() {
+    var draft = activeCols.slice(1);
+    var selected = null;
+    var overlay = document.createElement('div');
+    overlay.className = 'colpicker-overlay';
+    overlay.innerHTML =
+      '<div class="colpicker" role="dialog" aria-modal="true" aria-label="Customize columns">' +
+        '<h3>Customize Columns</h3>' +
+        '<p class="cp-help">Check a column on the left to add it. Click a column on the right, then use the arrows to change its order. Uncheck it to remove it.</p>' +
+        '<div class="cp-lists">' +
+          '<div class="cp-col"><div class="cp-title">Available</div><ul class="cp-list" id="cp-avail"></ul></div>' +
+          '<div class="cp-col"><div class="cp-title">In the table</div><ul class="cp-list" id="cp-chosen"></ul>' +
+            '<div class="cp-move"><button type="button" id="cp-up" aria-label="Move up">&uarr; Up</button>' +
+            '<button type="button" id="cp-down" aria-label="Move down">&darr; Down</button></div></div>' +
+        '</div>' +
+        '<div class="cp-actions">' +
+          '<button type="button" class="cp-link" id="cp-default">Restore default</button>' +
+          '<span style="flex:1"></span>' +
+          '<button type="button" class="cp-btn" id="cp-cancel">Cancel</button>' +
+          '<button type="button" class="cp-btn primary" id="cp-apply">Apply</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+
+    function draw() {
+      var avail = DEFAULT_COLS.filter(function (c) { return c !== 'Name' && draft.indexOf(c) === -1; });
+      overlay.querySelector('#cp-avail').innerHTML = avail.length ? avail.map(function (c) {
+        return '<li><label><input type="checkbox" data-add="' + c + '"> ' + esc(COL_LABELS[c] || c) + '</label></li>';
+      }).join('') : '<li class="cp-empty">All columns are in the table</li>';
+      overlay.querySelector('#cp-chosen').innerHTML =
+        '<li class="cp-fixed"><label><input type="checkbox" checked disabled> Name <span class="cp-note">(always first)</span></label></li>' +
+        draft.map(function (c) {
+          return '<li class="cp-item' + (c === selected ? ' sel' : '') + '" data-key="' + c + '"><label><input type="checkbox" checked data-remove="' + c + '"></label>' +
+            '<span class="cp-name">' + esc(COL_LABELS[c] || c) + '</span></li>';
+        }).join('');
+      var idx = draft.indexOf(selected);
+      overlay.querySelector('#cp-up').disabled = idx <= 0;
+      overlay.querySelector('#cp-down').disabled = idx === -1 || idx >= draft.length - 1;
+    }
+    function close() { document.removeEventListener('keydown', onKey); overlay.parentNode.removeChild(overlay); }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', onKey);
+
+    overlay.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t === overlay) { close(); return; }
+      if (t.dataset && t.dataset.add) { draft.push(t.dataset.add); selected = t.dataset.add; draw(); return; }
+      if (t.dataset && t.dataset.remove) { draft.splice(draft.indexOf(t.dataset.remove), 1); if (selected === t.dataset.remove) selected = null; draw(); return; }
+      var item = t.closest ? t.closest('.cp-item') : null;
+      if (item && !(t.tagName === 'INPUT')) { selected = item.dataset.key; draw(); return; }
+      var i = draft.indexOf(selected);
+      if (t.id === 'cp-up' && i > 0) { draft.splice(i - 1, 0, draft.splice(i, 1)[0]); draw(); }
+      else if (t.id === 'cp-down' && i !== -1 && i < draft.length - 1) { draft.splice(i + 1, 0, draft.splice(i, 1)[0]); draw(); }
+      else if (t.id === 'cp-default') { draft = DEFAULT_COLS.slice(1); selected = null; draw(); }
+      else if (t.id === 'cp-cancel') { close(); }
+      else if (t.id === 'cp-apply') {
+        activeCols = ['Name'].concat(draft);
+        saveCols();
+        applyColumnLayout();
+        applyFiltersAndSort();
+        close();
+      }
+    });
+    draw();
+  }
+
   function init(rows) {
     ensureAgeHeader();
     allRows = rows;
@@ -333,9 +462,7 @@
     if (rookieBox) rookieBox.addEventListener('change', applyFiltersAndSort);
 
     var priOnly = document.getElementById('f-poronly');
-    priOnly.addEventListener('change', function () {
-      document.getElementById('leaderboard').classList.toggle('por-only', priOnly.checked);
-    });
+    priOnly.addEventListener('change', syncPriOnly);
 
     // default Year to the newest season in the data file
     var DEFAULT_YEAR = years.length ? years[0] : '';
@@ -350,25 +477,33 @@
       document.getElementById('f-search').value = '';
       priOnly.checked = false;
       if (rookieBox) rookieBox.checked = false;
-      document.getElementById('leaderboard').classList.remove('por-only');
+      syncPriOnly();
       applyFiltersAndSort();
     });
 
-    document.querySelectorAll('#leaderboard th[data-key]').forEach(function (th) {
-      th.addEventListener('click', function () {
-        var key = th.dataset.key;
-        if (sortKey === key) {
-          sortDir = sortDir === 'asc' ? 'desc' : 'asc';
-        } else {
-          sortKey = key;
-          sortDir = 'desc';
-        }
-        updateSortHeaders();
-        applyFiltersAndSort();
-      });
+    document.querySelector('#leaderboard thead').parentNode.addEventListener('click', function (e) {
+      var th = e.target.closest ? e.target.closest('th[data-key]') : null;
+      if (!th || !th.closest('thead')) return;
+      var key = th.dataset.key;
+      if (sortKey === key) {
+        sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        sortKey = key;
+        sortDir = 'desc';
+      }
+      updateSortHeaders();
+      applyFiltersAndSort();
     });
 
     document.getElementById('export-csv').addEventListener('click', exportToCSV);
+
+    var table = document.getElementById('leaderboard');
+    originalHead = table.querySelector('thead').innerHTML;
+    var cg = table.querySelector('colgroup');
+    originalColgroup = cg ? cg.innerHTML : null;
+    var custBtn = document.getElementById('customize-cols');
+    if (custBtn) custBtn.addEventListener('click', openColumnPicker);
+    applyColumnLayout();
 
     updateSortHeaders();
     applyFiltersAndSort();
