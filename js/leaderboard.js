@@ -272,7 +272,30 @@
     }
   }
 
+  // If a browser serves an older cached leaderboard.html without the Age header, add it here
+  // so the header row always lines up with the data columns.
+  function ensureAgeHeader() {
+    var table = document.getElementById('leaderboard');
+    if (!table || table.querySelector('th[data-key="Age"]')) return;
+    var pa = table.querySelector('th[data-key="PA"]');
+    if (!pa) return;
+    var th = document.createElement('th');
+    th.setAttribute('data-key', 'Age');
+    th.setAttribute('data-type', 'number');
+    th.innerHTML = 'Age* <span class="arrow">&#8597;</span>';
+    pa.parentNode.insertBefore(th, pa.nextSibling);
+    var cols = table.querySelectorAll('colgroup col');
+    if (cols.length > 2) {
+      var col = document.createElement('col');
+      col.style.width = '50px';
+      cols[2].parentNode.insertBefore(col, cols[2].nextSibling);
+    }
+    var blank = table.querySelector('.grouprow th.blank');
+    if (blank) blank.setAttribute('colspan', String((parseInt(blank.getAttribute('colspan'), 10) || 4) + 1));
+  }
+
   function init(rows) {
+    ensureAgeHeader();
     allRows = rows;
     applyOptionalColumns(rows);
     var years = YEARS.slice();
