@@ -1,9 +1,9 @@
 (function () {
   var DATA_URL = 'data/players.csv';
   var REQUIRED = ['Name','Year','PA','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
-  var NUMERIC_COLS = ['PA','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
+  var NUMERIC_COLS = ['PA','Age','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
   var DECIMAL_COLS = ['BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
-  var TABLE_COLS = ['Name','Team','PA','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
+  var TABLE_COLS = ['Name','Team','PA','Age','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
 
   var YEARS = ['2026','2025','2024','2023','2022','2021'];
   var TEAMS = [
@@ -150,7 +150,7 @@
   }
 
   function exportToCSV() {
-    var cols = ['Name','Year'].concat(hasTeam ? ['Team'] : []).concat(['PA','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP']);
+    var cols = ['Name','Year'].concat(hasTeam ? ['Team'] : []).concat(['PA','Age','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP']);
     var labels = { BA_Diff: 'BA Diff', SLG_Diff: 'SLG Diff', OBA_Diff: 'OBA Diff' };
     var headerLabels = cols.map(function (c) { return labels[c] || c; });
 
@@ -226,7 +226,7 @@
   function renderRows(rows, showYear) {
     var tbody = document.getElementById('leaderboard-body');
     if (rows.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="' + (hasTeam ? 14 : 13) + '" style="text-align:center; opacity:.6; padding:24px;">No players match these filters.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="' + (hasTeam ? 15 : 14) + '" style="text-align:center; opacity:.6; padding:24px;">No players match these filters.</td></tr>';
       return;
     }
     var html = rows.map(function (r) {
@@ -268,7 +268,7 @@
       var col = table.querySelector('colgroup col:nth-child(2)');
       if (col) col.parentNode.removeChild(col);
       var blank = table.querySelector('.grouprow th.blank');
-      if (blank) blank.setAttribute('colspan', '3');
+      if (blank) blank.setAttribute('colspan', '4');
     }
   }
 
