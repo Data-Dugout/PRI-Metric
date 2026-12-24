@@ -3,7 +3,7 @@
   var REQUIRED = ['Name','Year','PA','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
   var NUMERIC_COLS = ['PA','Age','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
   var DECIMAL_COLS = ['BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
-  var TABLE_COLS = ['Name','Team','PA','Age','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
+  var TABLE_COLS = ['Name','Team','Position','PA','Age','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP'];
 
   var YEARS = ['2026','2025','2024','2023','2022','2021'];
   var TEAMS = [
@@ -150,7 +150,7 @@
   }
 
   function exportToCSV() {
-    var cols = ['Name','Year'].concat(hasTeam ? ['Team'] : []).concat(['PA','Age','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP']);
+    var cols = ['Name','Year'].concat(hasTeam ? ['Team'] : []).concat(hasPos ? ['Position'] : []).concat(['PA','Age','PRI','BA','xBA','BA_Diff','SLG','xSLG','SLG_Diff','wOBA','xwOBA','OBA_Diff','BABIP']);
     var labels = { BA_Diff: 'BA Diff', SLG_Diff: 'SLG Diff', OBA_Diff: 'OBA Diff' };
     var headerLabels = cols.map(function (c) { return labels[c] || c; });
 
@@ -199,7 +199,11 @@
     var filtered = allRows.filter(function (r) {
       if (year && String(r.Year) !== String(year)) return false;
       if (teamFilterOn && r.Team !== team) return false;
-      if (posFilterOn && String(r.Position).toUpperCase().split(/[\/,]/).indexOf(pos) === -1) return false;
+      if (posFilterOn) {
+        var plist = String(r.Position).toUpperCase().split(/[\/,]/);
+        var want = pos === 'OF' ? ['OF','LF','CF','RF'] : [pos];
+        if (!plist.some(function (p) { return want.indexOf(p) !== -1; })) return false;
+      }
       if ((r.PA || 0) < minPA) return false;
       if (search && (!r.Name || r.Name.toLowerCase().indexOf(search) === -1)) return false;
       return true;
@@ -226,7 +230,7 @@
   function renderRows(rows, showYear) {
     var tbody = document.getElementById('leaderboard-body');
     if (rows.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="' + (hasTeam ? 15 : 14) + '" style="text-align:center; opacity:.6; padding:24px;">No players match these filters.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="' + (16 - (hasTeam ? 0 : 1) - (hasPos ? 0 : 1)) + '" style="text-align:center; opacity:.6; padding:24px;">No players match these filters.</td></tr>';
       return;
     }
     var html = rows.map(function (r) {
@@ -261,16 +265,21 @@
     hasTeam = rows.some(function (r) { return r.Team; });
     hasPos = rows.some(function (r) { return r.Position; });
     var table = document.getElementById('leaderboard');
-    if (!hasTeam) {
-      var style = document.createElement('style');
-      style.textContent = '#leaderboard thead tr:not(.grouprow) th:nth-child(2), #leaderboard td:nth-child(2){display:none;} #leaderboard td.name{white-space:nowrap;}';
-      document.head.appendChild(style);
-      var col = table.querySelector('colgroup col:nth-child(2)');
-      if (col) col.parentNode.removeChild(col);
-      var blank = table.querySelector('.grouprow th.blank');
-      if (blank) blank.setAttribute('colspan', '4');
-    }
+    var hide = [];
+    if (!hasTeam) hide.push(2);
+    if (!hasPos) hide.push(3);
+    if (!hide.length) return;
+    var style = document.createElement('style');
+    style.textContent = hide.map(function (n) {
+      return '#leaderboard thead tr:not(.grouprow) th:nth-child(' + n + '), #leaderboard td:nth-child(' + n + '){display:none;}';
+    }).join(' ') + ' #leaderboard td.name{white-space:nowrap;}';
+    document.head.appendChild(style);
+    var cols = table.querySelectorAll('colgroup col');
+    hide.slice().reverse().forEach(function (n) { if (cols[n - 1]) cols[n - 1].parentNode.removeChild(cols[n - 1]); });
+    var blank = table.querySelector('.grouprow th.blank');
+    if (blank) blank.setAttribute('colspan', String((parseInt(blank.getAttribute('colspan'), 10) || 6) - hide.length));
   }
+
 
   // If a browser serves an older cached leaderboard.html without the Age header, add it here
   // so the header row always lines up with the data columns.
@@ -285,10 +294,11 @@
     th.innerHTML = 'Age* <span class="arrow">&#8597;</span>';
     pa.parentNode.insertBefore(th, pa.nextSibling);
     var cols = table.querySelectorAll('colgroup col');
-    if (cols.length > 2) {
+    var paIdx = Array.prototype.indexOf.call(pa.parentNode.children, pa);
+    if (cols.length > paIdx) {
       var col = document.createElement('col');
       col.style.width = '50px';
-      cols[2].parentNode.insertBefore(col, cols[2].nextSibling);
+      cols[paIdx].parentNode.insertBefore(col, cols[paIdx].nextSibling);
     }
     var blank = table.querySelector('.grouprow th.blank');
     if (blank) blank.setAttribute('colspan', String((parseInt(blank.getAttribute('colspan'), 10) || 4) + 1));
