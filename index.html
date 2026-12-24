@@ -137,6 +137,24 @@
   .cp-btn.primary{background:var(--turf-700); border-color:var(--turf-700); color:var(--cream-050);}
   .cp-link{background:none; border:none; color:var(--clay-500); font-weight:600; font-size:.85rem; cursor:pointer; padding:0;}
   .cp-actions{display:flex; align-items:center; gap:10px; margin-top:18px;}
+  /* feedback */
+  .feedback-box{margin-top:26px; text-align:center;}
+  .fb-head{font-size:1.05rem; font-weight:600; color:var(--turf-900); margin:0 0 12px;}
+  .fb-open{background:var(--turf-700); color:var(--cream-050); border:none; border-radius:var(--radius); padding:11px 22px; font-weight:600; font-size:.95rem; cursor:pointer;}
+  .fb-open:hover{background:var(--turf-900);}
+  .fb-q{margin:0 0 18px;}
+  .fb-q > label, .fb-q > .fb-label{display:block; font-weight:600; color:var(--turf-900); margin-bottom:8px; font-size:.95rem;}
+  .fb-chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .fb-chips label{border:1.5px solid var(--line); border-radius:999px; padding:6px 14px; cursor:pointer; font-size:.88rem; background:#fff;}
+  .fb-chips input{position:absolute; opacity:0; width:0; height:0;}
+  .fb-chips input:checked + span{color:var(--cream-050);}
+  .fb-chips label:has(input:checked){background:var(--turf-700); border-color:var(--turf-700); color:var(--cream-050);}
+  .fb-scale-ends{display:flex; justify-content:space-between; font-size:.75rem; opacity:.6; margin-top:4px; max-width:290px;}
+  .fb-q textarea{width:100%; min-height:72px; border:1px solid var(--line); border-radius:4px; padding:8px 10px; font:inherit; font-size:.92rem; background:#fff; box-sizing:border-box;}
+  .fb-hp{position:absolute; left:-9999px;}
+  .fb-status{font-size:.88rem; margin:0 10px 0 0;}
+  .fb-thanks{text-align:center; padding:24px 6px;}
+
 
   /* homepage intro strip above the table */
   .intro{padding:28px 0 12px;}
@@ -251,6 +269,7 @@
         </div>
       </div>
 
+      <div class="rightcol">
       <div class="scorecard">
         <span class="tag">Validated 2021&ndash;2026</span>
 
@@ -280,6 +299,12 @@
           <div class="wrc-col"><div class="wrc-pos"></div><div class="wrc-neg"><div class="bar" style="height:65px;"></div></div><div class="wrc-lbl">20-10</div></div>
           <div class="wrc-col"><div class="wrc-pos"></div><div class="wrc-neg"><div class="bar" style="height:91px;"></div></div><div class="wrc-lbl">10-0</div></div>
         </div>
+      </div>
+
+      <div class="feedback-box">
+        <p class="fb-head">We would love to hear your feedback and experience with PRI and the website!</p>
+        <button type="button" class="fb-open" id="feedback-open">Give Feedback</button>
+      </div>
       </div>
     </div>
   </section>
@@ -417,5 +442,6 @@
 
 <script src="js/main.js"></script>
 <script src="js/leaderboard.js?v=20261224i"></script>
+<script src="js/feedback.js?v=20261224a"></script>
 </body>
 </html>
